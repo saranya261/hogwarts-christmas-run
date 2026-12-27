@@ -1,41 +1,45 @@
-#  🎄 Hogwarts – The Christmas Forest Run
+# ❄️ Hogwarts: The Christmas Forest Run
 
-A festive 3D endless runner and mini-game adventure built with **Three.js**, HTML, CSS, and vanilla JavaScript. Dash through the snowy Forbidden Forest, dodge obstacles, collect gifts and power-ups, and complete magical challenges to crown the Hogwarts Christmas Tree!
+> *"The snow is falling over the Forbidden Forest, the lanterns are lit, and the Great Hall tree awaits its star. Will you make it back before midnight?"*
 
-## ✨ Live Demo
-**[Play Hogwarts – The Christmas Forest Run](https://saranya261.github.io/hogwarts-christmas-run/)**
-
-> **💡 Recommended Device:** For the smoothest experience, please play on a **laptop or desktop browser**. Because Level 1 uses real-time 3D WebGL graphics and dynamic snow effects, some mobile GPUs may experience lag or occasional stuttering. (Mobile swipe controls are still supported if you'd like to try it on your phone!)
+A festive, browser-based **3D endless runner and mini-game adventure** built with **Three.js** and vanilla JavaScript. Sprint through a snowy wizarding forest, dodge enchanted obstacles, collect gifts and power-ups, and solve three magical trials to crown the Hogwarts Christmas Tree.
 
 ---
 
-## 🎮 Levels & Gameplay
+### ✨ [Enter the Forest (Play Live)](https://saranya261.github.io/hogwarts-christmas-run/)
 
-1. **Level 1: The Forest Run (3D Runner)**  
-   Dash 600m through the snowy Forbidden Forest to break the finish ribbon. Jump over fallen logs, slide under overhead branches, and collect golden coins, Christmas gifts, **Shields (🛡️)**, and **Magnets (🧲)** (which pull nearby coins and gifts for 8 seconds).
-2. **Level 2: The Enchanted Slip (Memory Puzzle)**  
-   A magic number briefly flashes on a parchment slip before sealing shut. Memorize and enter it correctly across 3 rounds to unlock the Christmas baubles and tinsel.
-3. **Level 3: Snowflake Match (Card Matching)**  
-   Flip the frosted cards two at a time to match all 6 Hogwarts Christmas pairs and unlock the golden fairy lights.
-4. **Level 4: Crown the Star (Timing Challenge)**  
-   Cast your spell at the exact moment the shrinking magic ring overlaps the gold circle 3 times to crown the Hogwarts Christmas Tree!
+> 🦉 **A Quick Note from the Owl Post (Best Experience):**  
+> For the smoothest ride through the forest, please play on a **laptop or desktop browser**. Because Level 1 renders real-time 3D WebGL graphics and falling snow, mobile GPUs may occasionally lag or stutter. *(Mobile swipe controls are fully supported if you still want to play on the go!)*
 
 ---
 
-## 🕹️ Controls
+## 📜 The Four Trials
 
-| Action | Desktop / Laptop | Mobile / Touch |
+| Trial | Challenge | What Awaits |
 | :--- | :--- | :--- |
-| **Move Left / Right** | `A` / `D` or `←` / `→` | Swipe Left / Right |
-| **Jump** | `W` / `↑` / `Space` | Swipe Up |
-| **Slide** | `S` / `↓` | Swipe Down |
-| **Pause** | `P` or `Esc` | Tap `⏸` icon |
-| **Cast Spell (Level 4)** | `Space` | Tap **Cast Spell** button |
+| **I. The Forest Run** | 3D Endless Runner | Dash **600m** to the finish ribbon. Jump logs, slide under branches, grab golden coins & gifts, and trigger **Shields (🛡️)** and **Magnets (🧲)** (8-second pull radius). |
+| **II. The Enchanted Slip** | Memory Puzzle | A secret number flashes on a parchment slip before sealing shut. Recall it across **3 rounds** to unlock the baubles and tinsel. |
+| **III. Snowflake Match** | Card Matching | Flip frosted cards two at a time to match **6 Hogwarts Christmas pairs** and ignite the golden fairy lights. |
+| **IV. Crown the Star** | Timing Challenge | Cast your spell at the exact instant the shrinking magic ring aligns with the gold circle **3 times** to top the tree! |
 
 ---
 
-## 🛠️ Built With
-* **Three.js (r128)** – 3D rendering, lighting, and snow particle effects
-* **HTML5 / CSS3** – Responsive UI, HUD, and CSS animations
-* **Vanilla JavaScript** – Game loop, physics, power-ups, and mini-game logic
-* **GitHub Pages** – Static hosting and deployment
+## 🪄 Spellbook (Controls)
+
+* **Move Left / Right:** `A` / `D` or `←` / `→` *(Mobile: Swipe Left / Right)*
+* **Jump:** `W` / `↑` / `Space` *(Mobile: Swipe Up)*
+* **Slide:** `S` / `↓` *(Mobile: Swipe Down)*
+* **Cast Spell (Trial IV):** `Space` *(Mobile: Tap **Cast Spell**)*
+* **Pause:** `P` or `Esc` *(Mobile: Tap `⏸`)*
+
+---
+
+## 🧪 Built With & Credits
+
+* **Engine & Code:** Three.js (r128), HTML5, CSS3, and Vanilla JavaScript — hosted on **GitHub Pages**
+* **Visual Assets:** **Pngtree** — snowy pine tree graphic (`textures/tree.png`)
+* **AI Collaborator:** **Google Gemini** — debugging, mobile swipe controls, Magnet power-up logic, performance tuning, and documentation
+
+---
+
+*Happy Holidays & Mischief Managed!* 🎄✨
