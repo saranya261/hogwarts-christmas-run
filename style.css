@@ -744,14 +744,14 @@ input {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #2b1f14, #1a120b);
-  border: 2px solid #c9a35d;
+  background: linear-gradient(135deg, #f5e6c8, #e6cfa3) !important;
+  border: 2px solid #8c6239;
   border-radius: 10px;
-  box-shadow: 0 0 24px rgba(240, 210, 144, 0.3);
+  box-shadow: 0 0 24px rgba(240, 210, 144, 0.35);
   font-size: 2.2rem;
   font-weight: bold;
   letter-spacing: 8px;
-  color: #ffd56b;
+  color: #2c1a0e !important;
   transition: all 0.25s ease;
 }
 .match-grid {
