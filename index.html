@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hogwarts – The Christmas Forest Run</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <!-- Main Menu -->
+  <div id="menu-screen" class="overlay menu-bg">
+    <canvas id="menu-snow"></canvas>
+    <div class="menu-content">
+      <div class="crest-line">✦ ────────────── ✦</div>
+      <h1>Hogwarts</h1>
+      <h2>The Christmas Forest Run</h2>
+      <div class="btn-group">
+        <button id="play-btn">Play</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hogwarts Legacy-Style In-Game HUD -->
+  <div id="hud" class="hidden">
+    <div class="hl-top-left">
+      <div class="hl-stat">
+        <span class="hl-label">SCORE</span>
+        <span id="hud-score" class="hl-val">0</span>
+      </div>
+      <div class="hl-divider"></div>
+      <div class="hl-stat">
+        <span class="hl-label">DISTANCE</span>
+        <span class="hl-val"><span id="hud-distance">0</span>m</span>
+      </div>
+      <div class="hl-divider"></div>
+      <div class="hl-stat">
+        <span class="hl-label">STARS</span>
+        <span id="hud-stars" class="hl-val gold">0</span>
+      </div>
+      <div class="hl-divider"></div>
+      <div class="hl-stat">
+        <span class="hl-label">GIFTS</span>
+        <span id="hud-gifts" class="hl-val" style="color:#ff8a8a;">0</span>
+      </div>
+    </div>
+
+    <div class="hl-top-right">
+      <button id="mute-btn" class="icon-btn" title="Mute">🔊</button>
+      <button id="pause-btn" class="icon-btn" title="Pause">⏸</button>
+    </div>
+
+    <div class="hl-bottom-left">
+      <div class="hl-radar">
+        <div class="hl-radar-ring"></div>
+        <div class="hl-radar-arrow"></div>
+        <span class="hl-radar-n">N</span>
+      </div>
+      <div class="hl-lives-wrap">
+        <div id="hud-lives" class="hl-lives">◆◆◆</div>
+        <div class="hl-bar-bg"><div id="hud-health-bar" class="hl-bar-fill"></div></div>
+      </div>
+    </div>
+
+    <!-- Bottom Right: Shield, Magnet, and Gift Counter -->
+    <div class="hl-bottom-right">
+      <div id="slot-shield" class="hl-diamond" title="Shield Spell">
+        <span class="slot-icon">🛡️</span>
+      </div>
+      <div id="slot-magnet" class="hl-diamond" title="Star Magnet">
+        <span class="slot-icon">🧲</span>
+      </div>
+      <div id="slot-gifts" class="hl-diamond gift-slot" title="Gifts Collected">
+        <span class="slot-icon">🎁</span>
+        <span id="hud-gifts-bottom" class="slot-count">0</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pause Overlay -->
+  <div id="pause-screen" class="overlay hidden">
+    <h2>Paused</h2>
+    <div class="btn-group">
+      <button id="resume-btn">Resume</button>
+      <button id="quit-btn" class="secondary">Home</button>
+    </div>
+  </div>
+
+  <!-- Game Over Overlay -->
+  <div id="gameover-screen" class="overlay hidden">
+    <h2>Game Over</h2>
+    <p>Score: <strong id="final-score">0</strong> | Distance: <strong id="final-distance">0</strong>m</p>
+    <input id="player-name" type="text" maxlength="16" placeholder="Your Wizard Name" />
+    <div class="btn-group">
+      <button id="save-score-btn">Save Score</button>
+      <button id="restart-btn">Play Again</button>
+      <button id="menu-btn" class="secondary">Home</button>
+    </div>
+  </div>
+
+  <!-- Level Intro / Briefing Screen -->
+  <div id="level-intro-screen" class="overlay menu-bg hidden">
+    <button class="icon-btn home-corner home-btn" title="Home" aria-label="Home">
+      <svg width="28" height="28" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="houseWall1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fff0a6"/><stop offset="100%" stop-color="#f2cf70"/>
+          </linearGradient>
+          <linearGradient id="houseRoof1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffaa52"/><stop offset="100%" stop-color="#f27a1d"/>
+          </linearGradient>
+          <linearGradient id="houseDoor1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ff9d42"/><stop offset="100%" stop-color="#e86f17"/>
+          </linearGradient>
+        </defs>
+        <rect x="14" y="28" width="36" height="26" rx="5" fill="url(#houseWall1)" stroke="#d9b355" stroke-width="1"/>
+        <path d="M14 31L32 17L50 31V35L32 21L14 35Z" fill="#d9a543" opacity="0.4"/>
+        <path d="M9 32L32 13L55 32" fill="none" stroke="url(#houseRoof1)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M25 54V43C25 39.1 28.1 36 32 36C35.9 36 39 39.1 39 43V54Z" fill="url(#houseDoor1)"/>
+        <circle cx="35.5" cy="46.5" r="2" fill="#fff0a6"/>
+      </svg>
+    </button>
+    <div class="crest-line">✦ ────────────── ✦</div>
+    <h2 id="level-intro-title" style="color:#f0d290; font-size:2rem;">Level 1</h2>
+    <p id="level-intro-desc" style="max-width:460px; text-align:center; line-height:1.6; color:#e6ddc3;"></p>
+    <p id="level-intro-controls" style="max-width:460px; text-align:center; font-size:0.9rem; color:#ffd56b; background:rgba(12,18,26,0.75); border:1px solid rgba(201,163,93,0.4); padding:10px 18px;"></p>
+    <button id="start-level-btn">Start Level</button>
+  </div>
+
+  <!-- Level Complete Banner -->
+  <div id="level-complete-screen" class="overlay menu-bg hidden">
+    <button class="icon-btn home-corner home-btn" title="Home" aria-label="Home">
+      <svg width="28" height="28" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="houseWall2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fff0a6"/><stop offset="100%" stop-color="#f2cf70"/>
+          </linearGradient>
+          <linearGradient id="houseRoof2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffaa52"/><stop offset="100%" stop-color="#f27a1d"/>
+          </linearGradient>
+          <linearGradient id="houseDoor2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ff9d42"/><stop offset="100%" stop-color="#e86f17"/>
+          </linearGradient>
+        </defs>
+        <rect x="14" y="28" width="36" height="26" rx="5" fill="url(#houseWall2)" stroke="#d9b355" stroke-width="1"/>
+        <path d="M14 31L32 17L50 31V35L32 21L14 35Z" fill="#d9a543" opacity="0.4"/>
+        <path d="M9 32L32 13L55 32" fill="none" stroke="url(#houseRoof2)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M25 54V43C25 39.1 28.1 36 32 36C35.9 36 39 39.1 39 43V54Z" fill="url(#houseDoor2)"/>
+        <circle cx="35.5" cy="46.5" r="2" fill="#fff0a6"/>
+      </svg>
+    </button>
+    <h2 id="level-complete-title" style="color:#f0d290; font-size:2rem;">Level Complete!</h2>
+    <p id="level-complete-msg" style="max-width:460px; text-align:center; line-height:1.5;"></p>
+    <button id="next-level-btn">Next Level</button>
+  </div>
+
+  <!-- Level 2: Enchanted Parchment Slip -->
+  <div id="puzzle-screen" class="overlay menu-bg hidden">
+    <button class="icon-btn home-corner home-btn" title="Home" aria-label="Home">
+      <svg width="28" height="28" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="houseWall3" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fff0a6"/><stop offset="100%" stop-color="#f2cf70"/>
+          </linearGradient>
+          <linearGradient id="houseRoof3" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffaa52"/><stop offset="100%" stop-color="#f27a1d"/>
+          </linearGradient>
+          <linearGradient id="houseDoor3" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ff9d42"/><stop offset="100%" stop-color="#e86f17"/>
+          </linearGradient>
+        </defs>
+        <rect x="14" y="28" width="36" height="26" rx="5" fill="url(#houseWall3)" stroke="#d9b355" stroke-width="1"/>
+        <path d="M14 31L32 17L50 31V35L32 21L14 35Z" fill="#d9a543" opacity="0.4"/>
+        <path d="M9 32L32 13L55 32" fill="none" stroke="url(#houseRoof3)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M25 54V43C25 39.1 28.1 36 32 36C35.9 36 39 39.1 39 43V54Z" fill="url(#houseDoor3)"/>
+        <circle cx="35.5" cy="46.5" r="2" fill="#fff0a6"/>
+      </svg>
+    </button>
+    <h2 style="color:#f0d290;">Level 2: The Enchanted Slip</h2>
+    <p id="slip-round-label" style="font-size:0.95rem; color:#d4e0e8;">Round 1 / 3 — Watch the slip closely!</p>
+    <div id="slip-card" class="slip-card">✦ ✦ ✦</div>
+    <div id="slip-input-wrap" class="hidden" style="display:flex; flex-direction:column; align-items:center; gap:10px;">
+      <input id="slip-input" type="text" maxlength="6" placeholder="Enter magic number" style="letter-spacing:4px; font-size:1.15rem; width:220px;" />
+      <div class="btn-group">
+        <button id="slip-submit-btn">Cast Answer</button>
+        <button id="slip-peek-btn" class="secondary">Peek Again</button>
+      </div>
+    </div>
+    <p id="puzzle-status" style="color:#ffd56b; font-weight:700; min-height:22px;"></p>
+    <button id="slip-open-btn">Open Slip</button>
+  </div>
+
+  <!-- Level 3: Snowflake Match (Memory Pairs) -->
+  <div id="memory-screen" class="overlay menu-bg hidden">
+    <button class="icon-btn home-corner home-btn" title="Home" aria-label="Home">
+      <svg width="28" height="28" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="houseWall4" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fff0a6"/><stop offset="100%" stop-color="#f2cf70"/>
+          </linearGradient>
+          <linearGradient id="houseRoof4" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffaa52"/><stop offset="100%" stop-color="#f27a1d"/>
+          </linearGradient>
+          <linearGradient id="houseDoor4" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ff9d42"/><stop offset="100%" stop-color="#e86f17"/>
+          </linearGradient>
+        </defs>
+        <rect x="14" y="28" width="36" height="26" rx="5" fill="url(#houseWall4)" stroke="#d9b355" stroke-width="1"/>
+        <path d="M14 31L32 17L50 31V35L32 21L14 35Z" fill="#d9a543" opacity="0.4"/>
+        <path d="M9 32L32 13L55 32" fill="none" stroke="url(#houseRoof4)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M25 54V43C25 39.1 28.1 36 32 36C35.9 36 39 39.1 39 43V54Z" fill="url(#houseDoor4)"/>
+        <circle cx="35.5" cy="46.5" r="2" fill="#fff0a6"/>
+      </svg>
+    </button>
+    <h2 style="color:#f0d290;">Level 3: Snowflake Match</h2>
+    <p style="font-size:0.9rem;">Flip the cards and match all 6 Hogwarts Christmas pairs to unlock the Golden Fairy Lights!</p>
+    <div id="match-grid" class="match-grid"></div>
+    <p id="memory-status" style="color:#ffd56b; font-weight:700; min-height:22px;"></p>
+  </div>
+
+  <!-- Level 4: Wingardium Leviosa Star Timing -->
+  <div id="timing-screen" class="overlay menu-bg hidden">
+    <button class="icon-btn home-corner home-btn" title="Home" aria-label="Home">
+      <svg width="28" height="28" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="houseWall5" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fff0a6"/><stop offset="100%" stop-color="#f2cf70"/>
+          </linearGradient>
+          <linearGradient id="houseRoof5" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffaa52"/><stop offset="100%" stop-color="#f27a1d"/>
+          </linearGradient>
+          <linearGradient id="houseDoor5" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ff9d42"/><stop offset="100%" stop-color="#e86f17"/>
+          </linearGradient>
+        </defs>
+        <rect x="14" y="28" width="36" height="26" rx="5" fill="url(#houseWall5)" stroke="#d9b355" stroke-width="1"/>
+        <path d="M14 31L32 17L50 31V35L32 21L14 35Z" fill="#d9a543" opacity="0.4"/>
+        <path d="M9 32L32 13L55 32" fill="none" stroke="url(#houseRoof5)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M25 54V43C25 39.1 28.1 36 32 36C35.9 36 39 39.1 39 43V54Z" fill="url(#houseDoor5)"/>
+        <circle cx="35.5" cy="46.5" r="2" fill="#fff0a6"/>
+      </svg>
+    </button>
+    <h2 style="color:#f0d290;">Level 4: Crown the Star</h2>
+    <p style="font-size:0.9rem;">Press <strong>Space</strong> or click <strong>Cast</strong> when the moving ring hits the gold circle (3 times)!</p>
+    <div style="position:relative; width:200px; height:200px; display:flex; align-items:center; justify-content:center; margin:8px 0;">
+      <div style="position:absolute; width:90px; height:90px; border-radius:50%; border:4px solid #ffd56b; box-shadow:0 0 18px rgba(255,213,107,0.6);"></div>
+      <div id="timing-ring" style="position:absolute; width:180px; height:180px; border-radius:50%; border:3px solid #7ee8fa;"></div>
+      <span style="font-size:1.8rem;">⭐</span>
+    </div>
+    <p id="timing-status" style="color:#ffd56b; font-weight:700;"></p>
+    <button id="timing-cast-btn">Cast Spell (Space)</button>
+  </div>
+
+  <!-- Grand Finale Screen -->
+  <div id="finale-screen" class="overlay menu-bg hidden">
+    <button class="icon-btn home-corner home-btn" title="Home" aria-label="Home">
+      <svg width="28" height="28" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="houseWall6" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fff0a6"/><stop offset="100%" stop-color="#f2cf70"/>
+          </linearGradient>
+          <linearGradient id="houseRoof6" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffaa52"/><stop offset="100%" stop-color="#f27a1d"/>
+          </linearGradient>
+          <linearGradient id="houseDoor6" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ff9d42"/><stop offset="100%" stop-color="#e86f17"/>
+          </linearGradient>
+        </defs>
+        <rect x="14" y="28" width="36" height="26" rx="5" fill="url(#houseWall6)" stroke="#d9b355" stroke-width="1"/>
+        <path d="M14 31L32 17L50 31V35L32 21L14 35Z" fill="#d9a543" opacity="0.4"/>
+        <path d="M9 32L32 13L55 32" fill="none" stroke="url(#houseRoof6)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M25 54V43C25 39.1 28.1 36 32 36C35.9 36 39 39.1 39 43V54Z" fill="url(#houseDoor6)"/>
+        <circle cx="35.5" cy="46.5" r="2" fill="#fff0a6"/>
+      </svg>
+    </button>
+    <h1 style="font-size:2.4rem; margin-bottom:-6px;">Merry Christmas!</h1>
+    <div class="xmas-scene">
+      <div class="tree-aura"></div>
+      <div class="tree-star">★</div>
+      <div class="tree-tier tier-1">
+        <span class="light l1"></span><span class="light l2"></span>
+        <span class="bauble b-gold" style="top:32px; left:-8px;"></span>
+      </div>
+      <div class="tree-tier tier-2">
+        <span class="light l3"></span><span class="light l4"></span><span class="light l5"></span>
+        <span class="bauble b-red" style="top:28px; left:-22px;"></span>
+        <span class="bauble b-silver" style="top:42px; left:18px;"></span>
+      </div>
+      <div class="tree-tier tier-3">
+        <span class="light l1"></span><span class="light l3"></span><span class="light l5"></span><span class="light l2"></span>
+        <span class="bauble b-gold" style="top:24px; left:-36px;"></span>
+        <span class="bauble b-red" style="top:46px; left:-6px;"></span>
+        <span class="bauble b-gold" style="top:34px; left:30px;"></span>
+      </div>
+      <div class="tree-tier tier-4">
+        <span class="light l4"></span><span class="light l2"></span><span class="light l1"></span><span class="light l5"></span><span class="light l3"></span>
+        <span class="bauble b-silver" style="top:32px; left:-52px;"></span>
+        <span class="bauble b-red" style="top:54px; left:-20px;"></span>
+        <span class="bauble b-gold" style="top:52px; left:24px;"></span>
+        <span class="bauble b-red" style="top:32px; left:52px;"></span>
+      </div>
+      <div class="tree-trunk"></div>
+      <div class="tree-gifts">
+        <div class="gift-box g-red"></div>
+        <div class="gift-box g-green"></div>
+        <div class="gift-box g-gold"></div>
+      </div>
+    </div>
+    <p style="max-width:460px; text-align:center; line-height:1.5; margin-top:4px;">
+      You built the Pine Base, hung the Baubles, strung the Golden Fairy Lights, and crowned the Hogwarts Christmas Tree with the Grand Star!
+    </p>
+    <p>Final Score: <strong id="finale-score" style="color:#ffd56b;">0</strong></p>
+    <button id="finale-replay-btn">Play Again</button>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="wizard.js"></script>
+  <script src="world.js"></script>
+  <script src="levels.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
